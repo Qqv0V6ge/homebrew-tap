@@ -35,6 +35,8 @@ jobs:
         run: brew style --display-cop-names qqv0v6ge/tap
 
       - name: Run brew audit --cask --online
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           shopt -s nullglob
