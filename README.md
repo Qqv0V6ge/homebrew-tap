@@ -18,6 +18,8 @@
 
 ```bash
 brew tap qqv0v6ge/tap
+# Homebrew 7+ 首次使用第三方 Tap 时需先执行一次信任：
+brew trust qqv0v6ge/tap
 brew install --cask qqv0v6ge/tap/folderspan
 ```
 
@@ -78,6 +80,8 @@ Official Homebrew Tap for [FolderSpan](https://folderspan.com/), providing Homeb
 
 ```bash
 brew tap qqv0v6ge/tap
+# Homebrew 7+ 首次使用第三方 Tap 时需先执行一次信任：
+brew trust qqv0v6ge/tap
 brew install --cask qqv0v6ge/tap/folderspan
 ```
 
