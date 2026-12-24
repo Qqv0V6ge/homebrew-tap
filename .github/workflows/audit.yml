@@ -17,10 +17,10 @@ env:
 jobs:
   audit:
     name: Style & Online Cask Audit
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Link tap into Homebrew
         run: |
