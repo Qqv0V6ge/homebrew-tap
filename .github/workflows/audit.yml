@@ -1,0 +1,49 @@
+name: Homebrew Tap Audit
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HOMEBREW_NO_ANALYTICS: "1"
+  HOMEBREW_NO_AUTO_UPDATE: "1"
+
+jobs:
+  audit:
+    name: Style & Online Cask Audit
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Link tap into Homebrew
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/qqv0v6ge/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew tap-info qqv0v6ge/tap
+
+      - name: Run brew style
+        run: brew style --display-cop-names qqv0v6ge/tap
+
+      - name: Run brew audit --cask --online
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          casks=(Casks/*.rb)
+          if [ "${#casks[@]}" -eq 0 ]; then
+            echo "No cask files found under Casks/"
+            exit 1
+          fi
+          for cask_file in "${casks[@]}"; do
+            cask_token="$(basename "$cask_file" .rb)"
+            echo "Auditing qqv0v6ge/tap/${cask_token}..."
+            brew audit --cask --online "qqv0v6ge/tap/${cask_token}"
+          done
